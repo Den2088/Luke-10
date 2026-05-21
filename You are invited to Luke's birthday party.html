@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <!-- Social Media Preview -->
+  <meta property="og:title" content="🎮 You're Invited! Luke Joaquin's Birthday Party" />
+  <meta property="og:description" content="Minecraft Birthday Party · June 13, 2026 · Villa Celestine Angelouise Resort · Program 11AM · Swimming 1PM" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="🎮 Luke Joaquin's Birthday Party!" />
+  <meta name="twitter:description" content="Minecraft Birthday · June 13, 2026 · Villa Celestine · Program 11AM · Swimming 1PM" />
+  <!-- Theme color for browser chrome on mobile -->
+  <meta name="theme-color" content="#4A8DC8" />
+<title>🎮 Luke Joaquin's Birthday Party!</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap');
+
+  :root {
+    --grass: #5D9E3F;
+    --dirt: #8B5E3C;
+    --stone: #8A8A8A;
+    --wood: #7B5C2F;
+    --sky: #6BB4F0;
+    --water: #3B7AC8;
+    --creeper: #6BC556;
+    --gold: #FAD84A;
+    --diamond: #6EE7F7;
+    --tnt-red: #E03030;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1A1A1A;
+    font-family: 'VT323', monospace;
+    min-height: 100vh;
+  }
+
+  /* ── HERO / SKY ── */
+  .hero {
+    background: linear-gradient(180deg, #4A8DC8 0%, #6BB4F0 50%, #A8D8F8 100%);
+    padding: clamp(24px, 6vw, 48px) clamp(16px, 5vw, 40px) 0;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  /* Pixel clouds */
+  .cloud { position: absolute; background: white; }
+  .cloud::before, .cloud::after { content: ''; position: absolute; background: white; }
+  .cloud-1 { width: 40px; height: 14px; top: 16px; left: 8%; }
+  .cloud-1::before { width: 28px; height: 14px; top: -14px; left: 6px; }
+  .cloud-1::after  { width: 14px; height: 14px; top: -7px;  left: 18px; }
+  .cloud-2 { width: 56px; height: 14px; top: 28px; right: 8%; }
+  .cloud-2::before { width: 40px; height: 14px; top: -14px; left: 8px; }
+  .cloud-2::after  { width: 28px; height: 14px; top: -7px;  left: 14px; }
+  .cloud-3 { width: 36px; height: 12px; top: 10px; left: 44%; }
+  .cloud-3::before { width: 22px; height: 12px; top: -12px; left: 7px; }
+
+  .you-invited {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(7px, 2.2vw, 11px);
+    color: var(--gold);
+    text-shadow: 2px 2px 0 #8B5E00, -1px -1px 0 #000;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 10px;
+    animation: flicker 3s infinite;
+  }
+  @keyframes flicker { 0%,95%,100%{opacity:1} 96%{opacity:.7} 97%{opacity:1} 98%{opacity:.8} }
+
+  .birthday-text {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(20px, 7vw, 36px);
+    color: white;
+    text-shadow: 3px 3px 0 #000;
+    line-height: 1.35;
+    display: block;
+  }
+  .birthday-text span { color: var(--creeper); text-shadow: 3px 3px 0 #1A4A10, -2px -2px 0 #000; }
+
+  .celebrant-name {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(13px, 4.5vw, 22px);
+    color: var(--gold);
+    text-shadow: 2px 2px 0 #8B5E00, -1px -1px 0 #000;
+    margin: 12px auto 0;
+    background: rgba(0,0,0,0.28);
+    display: inline-block;
+    padding: clamp(6px,2vw,10px) clamp(12px,4vw,24px);
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 16px rgba(250,216,74,0.4);
+  }
+
+  /* Characters strip */
+  .characters-strip {
+    display: flex; justify-content: center; gap: clamp(12px,4vw,28px);
+    padding: clamp(14px,4vw,20px) 0 6px;
+  }
+  .char { animation: bob 1.5s ease-in-out infinite; }
+  .char:nth-child(2){animation-delay:.3s}
+  .char:nth-child(3){animation-delay:.6s}
+  .char:nth-child(4){animation-delay:.9s}
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)} }
+
+  /* Terrain */
+  .terrain { position:relative; height:48px; margin-top:8px; }
+  .grass-layer { position:absolute; bottom:0; width:100%; height:28px; background:var(--grass); border-top:8px solid #4A8A30; }
+  .dirt-layer  { position:absolute; bottom:0; width:100%; height:14px; background:var(--dirt); }
+  .tree { position:absolute; bottom:24px; }
+  .tree-leaves { width:28px; height:28px; background:#3A7A28; border:2px solid #1A5010; }
+  .tree-trunk  { width:10px; height:16px; background:var(--wood); border:2px solid #4A3010; margin:0 auto; }
+
+  /* ── CARD BODY ── */
+  .card-body {
+    background: #F5E8C8;
+    border-top: 8px solid var(--grass);
+  }
+  .pixel-border-top {
+    height: 14px;
+    background: repeating-linear-gradient(90deg, #8B5E3C 0px,#8B5E3C 14px,#7B4E2C 14px,#7B4E2C 28px);
+  }
+  .card-inner { padding: clamp(16px,5vw,28px) clamp(14px,5vw,36px) clamp(14px,4vw,24px); }
+
+  /* Name banner */
+  .name-banner {
+    background: var(--tnt-red); border: 4px solid #1A1A1A;
+    box-shadow: 4px 4px 0 #000; text-align: center;
+    padding: 12px 48px; margin-bottom: 18px; position: relative;
+  }
+  .name-banner::before,.name-banner::after {
+    font-family:'Press Start 2P',monospace; font-size:7px;
+    color:white; background:#A01010; padding:3px 4px; border:2px solid #700;
+    position:absolute; top:50%; transform:translateY(-50%); content:'TNT';
+  }
+  .name-banner::before{left:8px} .name-banner::after{right:8px}
+  .name-banner-text {
+    font-family:'Press Start 2P',monospace;
+    font-size: clamp(9px, 3vw, 14px);
+    color:white; text-shadow:2px 2px 0 #800; line-height:1.5;
+  }
+
+  /* Info grid — stacks on narrow screens */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 420px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .info-block.full-width { grid-column: 1; }
+  }
+  .info-block {
+    background: #C8B888; border: 3px solid #8B7A50;
+    border-right-color:#3A3020; border-bottom-color:#3A3020;
+    box-shadow: inset 2px 2px 0 #E8D8A8, inset -2px -2px 0 #6A5A30;
+    padding: 12px;
+  }
+  .info-block.full-width { grid-column: 1/-1; }
+  .block-icon  { font-size: clamp(22px,6vw,30px); display:block; margin-bottom:4px; }
+  .block-label { font-family:'Press Start 2P',monospace; font-size: clamp(6px,1.8vw,8px); color:#3A3020; text-transform:uppercase; letter-spacing:1px; margin-bottom:5px; display:block; }
+  .block-value { font-family:'VT323',monospace; font-size: clamp(18px,5vw,24px); color:#1A1A1A; line-height:1.2; }
+
+  /* Dress code */
+  .dress-block { background:#3A7A28; border:4px solid #1A4A10; box-shadow:4px 4px 0 #000; padding:12px 16px; margin-bottom:14px; }
+  .dress-title { font-family:'Press Start 2P',monospace; font-size: clamp(7px,2.5vw,9px); color:var(--gold); text-shadow:1px 1px 0 #5A3A00; margin-bottom:6px; }
+  .dress-text  { font-family:'VT323',monospace; font-size: clamp(18px,5vw,22px); color:#E8FFE0; line-height:1.4; }
+
+  /* Program block */
+  .program-block {
+    background: #2A1A4A; border: 4px solid #1A0A3A;
+    box-shadow: 4px 4px 0 #000; padding: 14px 16px;
+    margin-bottom: 14px; position: relative; overflow: hidden;
+  }
+  .program-title {
+    font-family:'Press Start 2P',monospace; font-size: clamp(7px,2.5vw,9px);
+    color: var(--gold); text-shadow: 2px 2px 0 #000;
+    margin-bottom: 10px;
+  }
+  .program-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .program-item {
+    background: rgba(255,255,255,0.07); border: 2px solid rgba(250,216,74,0.3);
+    padding: 8px; text-align: center;
+  }
+  .program-item-icon { font-size: clamp(18px,5vw,24px); display: block; }
+  .program-item-name {
+    font-family:'Press Start 2P',monospace; font-size: clamp(5px,1.5vw,6px);
+    color: var(--gold); margin-top:4px; line-height:1.5;
+  }
+  .program-note {
+    margin-top:10px; font-family:'VT323',monospace;
+    font-size: clamp(16px,4.5vw,20px); color:#AAA; line-height:1.3;
+  }
+  .program-note span { color:var(--gold); }
+
+  /* RSVP */
+  .rsvp-section {
+    background:#2A2A2A; border:4px solid #111;
+    box-shadow:4px 4px 0 #000; padding:14px 16px;
+    display:flex; align-items:center; gap:14px; margin-bottom:14px;
+    flex-wrap: wrap;
+  }
+  .creeper-face { width:48px; height:48px; background:var(--creeper); border:3px solid #000; flex-shrink:0; animation:creeper-pulse 2s ease-in-out infinite; }
+  @keyframes creeper-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  .rsvp-label { font-family:'Press Start 2P',monospace; font-size: clamp(7px,2.2vw,8px); color:var(--creeper); text-shadow:1px 1px 0 #000; margin-bottom:5px; }
+  .rsvp-msg   { font-family:'VT323',monospace; font-size: clamp(18px,5vw,22px); color:#CCC; line-height:1.3; }
+  .rsvp-msg span { color: var(--diamond); font-size: clamp(16px,4.5vw,19px); }
+
+  /* Pixel blocks row */
+  .pixel-blocks { display:flex; justify-content:center; gap:4px; padding:6px 0; flex-wrap:wrap; }
+  .mini-block   { width:22px; height:22px; border:2px solid #000; }
+  .mb-grass{background:var(--grass)} .mb-stone{background:var(--stone)}
+  .mb-dirt{background:var(--dirt)}   .mb-gold{background:var(--gold)}
+  .mb-diamond{background:var(--diamond)} .mb-wood{background:var(--wood)}
+
+  .bottom-terrain { height:36px; background:var(--dirt); border-top:8px solid var(--grass); }
+  .footer { background:#1A1A1A; padding:10px; text-align:center; }
+  .footer-text { font-family:'Press Start 2P',monospace; font-size: clamp(5px,1.8vw,7px); color:#555; letter-spacing:1px; }
+
+  /* ── PAGE 2 — PROGRAM SHEET ── */
+  .page2-wrap { background: #1A1A1A; padding: 20px clamp(10px,4vw,20px); }
+
+  .page2 {
+    background: #1A1A2E;
+    max-width: 700px;
+    margin: 0 auto;
+    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+  }
+
+  .page2-header {
+    background: linear-gradient(180deg,#1A1A2E 0%,#16213E 100%);
+    padding: clamp(20px,5vw,32px) clamp(16px,5vw,40px) clamp(16px,4vw,24px);
+    text-align: center;
+    border-bottom: 8px solid var(--gold);
+    position: relative; overflow: hidden;
+  }
+  .page2-header::before {
+    content:''; position:absolute; inset:0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(250,216,74,0.03) 20px, rgba(250,216,74,0.03) 40px);
+  }
+  .page2-title {
+    font-family:'Press Start 2P',monospace;
+    font-size: clamp(11px,3.5vw,16px);
+    color: var(--gold); text-shadow: 3px 3px 0 #000;
+    margin-bottom: 6px; position:relative; z-index:1;
+  }
+  .page2-subtitle {
+    font-family:'VT323',monospace;
+    font-size: clamp(16px,5vw,22px);
+    color:#AAA; position:relative; z-index:1;
+    line-height: 1.4;
+  }
+
+  .page2-body { padding: clamp(16px,5vw,28px) clamp(14px,4vw,32px) clamp(20px,5vw,32px); }
+
+  /* Section headers */
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 10px; margin-top: 24px;
+    flex-wrap: wrap;
+  }
+  .section-header:first-child { margin-top: 0; }
+  .section-icon { font-size: clamp(18px,5vw,24px); }
+  .section-title {
+    font-family:'Press Start 2P',monospace;
+    font-size: clamp(7px,2.5vw,9px);
+    color: var(--gold); text-shadow: 2px 2px 0 #000;
+    flex: 1;
+  }
+  .section-count {
+    font-family:'Press Start 2P',monospace; font-size: clamp(6px,2vw,7px);
+    color:#555; background:#111; padding:4px 8px; border:2px solid #333;
+  }
+
+  /* Guest name list — card style on mobile instead of table */
+  .guest-list { list-style:none; margin-bottom:8px; }
+  .guest-item {
+    display: flex; align-items: center; gap: 10px;
+    background: #0F0F1A; border: 2px solid #2A2A2A;
+    border-top: none; padding: clamp(8px,2.5vw,10px) clamp(10px,3vw,14px);
+    min-height: 44px;
+  }
+  .guest-item:first-child { border-top: 2px solid #2A2A2A; }
+  .guest-item:hover { background: #16162A; }
+  .guest-num {
+    font-family:'Press Start 2P',monospace;
+    font-size: clamp(7px,2vw,9px);
+    color:#444; width:28px; flex-shrink:0; text-align:center;
+  }
+  .guest-name {
+    font-family:'VT323',monospace;
+    font-size: clamp(20px,5.5vw,24px);
+    color:#EEE; flex:1; line-height:1;
+  }
+  .guest-name.empty { color:#333; }
+
+
+  /* Table header row */
+  .list-header {
+    display: flex; align-items: center; gap: 10px;
+    background: #111; padding: 8px clamp(10px,3vw,14px);
+    border: 2px solid #2A2A2A;
+  }
+  .list-header-num  { width:28px; font-family:'Press Start 2P',monospace; font-size:6px; color:#555; flex-shrink:0; text-align:center; }
+  .list-header-name { font-family:'Press Start 2P',monospace; font-size:6px; color:#555; flex:1; letter-spacing:1px; }
+
+
+  .pixel-divider {
+    height: 8px;
+    background: repeating-linear-gradient(90deg,var(--grass) 0px,var(--grass) 16px,#4A8A30 16px,#4A8A30 32px);
+  }
+
+  /* ── PRINT ── */
+  * { -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important; }
+  @media print {
+    body { background:#1A1A1A!important; }
+    .page2-wrap { padding:0; }
+    .section-header { margin-top:14px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Upload helper banner — only visible on local file:// , hides when hosted -->
+  <div id="upload-banner" style="display:none;position:fixed;top:0;left:0;right:0;z-index:9999;background:#FAD84A;color:#1A1A1A;font-family:sans-serif;font-size:13px;padding:10px 16px;text-align:center;line-height:1.5;box-shadow:0 2px 8px rgba(0,0,0,0.3);">
+    <strong>📤 To share this invite as a link:</strong>
+    Go to <a href="https://tiiny.host" target="_blank" style="color:#E03030;font-weight:bold;">tiiny.host</a>,
+    drag this HTML file onto the page → get a free shareable link instantly. No account needed!
+    <button onclick="document.getElementById('upload-banner').style.display='none'" style="margin-left:12px;background:#1A1A1A;color:white;border:none;padding:4px 10px;cursor:pointer;font-size:12px;">✕ Got it</button>
+  </div>
+  <<script>
+    // Only show banner when opened as a local file
+    if (window.location.protocol === 'file:') {
+      document.getElementById('upload-banner').style.display = 'block';
+    }
+  </script>
+
+<!-- ═══ PAGE 1 — INVITATION ═══ -->
+<div class="hero">
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-3"></div>
+
+  <div>
+    <span class="you-invited">★ YOU ARE INVITED ★</span>
+    <span class="birthday-text">BIRTHDAY<br><span>PARTY!</span></span>
+    <div class="celebrant-name">Luke Joaquin</div>
+  </div>
+
+  <!-- Characters -->
+  <div class="characters-strip">
+    <!-- Steve -->
+    <div class="char">
+      <div style="width:36px;display:flex;flex-direction:column;">
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#C8885A;"></div><div style="width:6px;height:6px;background:#C8885A;"></div><div style="width:6px;height:6px;background:#C8885A;"></div><div style="width:6px;height:6px;background:#C8885A;"></div><div style="width:6px;height:6px;background:#C8885A;"></div><div style="width:6px;height:6px;background:#C8885A;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#C8885A;"></div><div style="width:6px;height:6px;background:#1A1A1A;"></div><div style="width:6px;height:6px;background:#C8885A;"></div><div style="width:6px;height:6px;background:#C8885A;"></div><div style="width:6px;height:6px;background:#1A1A1A;"></div><div style="width:6px;height:6px;background:#C8885A;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#C8885A;"></div><div style="width:6px;height:6px;background:#C8885A;"></div><div style="width:6px;height:6px;background:#8A4A28;"></div><div style="width:6px;height:6px;background:#8A4A28;"></div><div style="width:6px;height:6px;background:#C8885A;"></div><div style="width:6px;height:6px;background:#C8885A;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#3A5A8A;"></div><div style="width:6px;height:6px;background:#3A5A8A;"></div><div style="width:6px;height:6px;background:#3A5A8A;"></div><div style="width:6px;height:6px;background:#3A5A8A;"></div><div style="width:6px;height:6px;background:#3A5A8A;"></div><div style="width:6px;height:6px;background:#3A5A8A;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#3A5A8A;"></div><div style="width:6px;height:6px;background:#3A5A8A;"></div><div style="width:6px;height:6px;background:#3A5A8A;"></div><div style="width:6px;height:6px;background:#3A5A8A;"></div><div style="width:6px;height:6px;background:#3A5A8A;"></div><div style="width:6px;height:6px;background:#3A5A8A;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#2A3A6A;"></div><div style="width:6px;height:6px;background:#2A3A6A;"></div><div style="width:6px;height:6px;background:transparent;"></div><div style="width:6px;height:6px;background:transparent;"></div><div style="width:6px;height:6px;background:#2A3A6A;"></div><div style="width:6px;height:6px;background:#2A3A6A;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#5A3A20;"></div><div style="width:6px;height:6px;background:#5A3A20;"></div><div style="width:6px;height:6px;background:transparent;"></div><div style="width:6px;height:6px;background:transparent;"></div><div style="width:6px;height:6px;background:#5A3A20;"></div><div style="width:6px;height:6px;background:#5A3A20;"></div></div>
+      </div>
+    </div>
+    <!-- Creeper -->
+    <div class="char">
+      <div style="width:36px;display:flex;flex-direction:column;">
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#5D9E3F;"></div><div style="width:6px;height:6px;background:#5D9E3F;"></div><div style="width:6px;height:6px;background:#5D9E3F;"></div><div style="width:6px;height:6px;background:#5D9E3F;"></div><div style="width:6px;height:6px;background:#5D9E3F;"></div><div style="width:6px;height:6px;background:#5D9E3F;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#5D9E3F;"></div><div style="width:6px;height:6px;background:#1A1A1A;"></div><div style="width:6px;height:6px;background:#5D9E3F;"></div><div style="width:6px;height:6px;background:#5D9E3F;"></div><div style="width:6px;height:6px;background:#1A1A1A;"></div><div style="width:6px;height:6px;background:#5D9E3F;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#5D9E3F;"></div><div style="width:6px;height:6px;background:#5D9E3F;"></div><div style="width:6px;height:6px;background:#1A1A1A;"></div><div style="width:6px;height:6px;background:#1A1A1A;"></div><div style="width:6px;height:6px;background:#5D9E3F;"></div><div style="width:6px;height:6px;background:#5D9E3F;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#4A8A30;"></div><div style="width:6px;height:6px;background:#4A8A30;"></div><div style="width:6px;height:6px;background:#4A8A30;"></div><div style="width:6px;height:6px;background:#4A8A30;"></div><div style="width:6px;height:6px;background:#4A8A30;"></div><div style="width:6px;height:6px;background:#4A8A30;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#4A8A30;"></div><div style="width:6px;height:6px;background:#4A8A30;"></div><div style="width:6px;height:6px;background:#4A8A30;"></div><div style="width:6px;height:6px;background:#4A8A30;"></div><div style="width:6px;height:6px;background:#4A8A30;"></div><div style="width:6px;height:6px;background:#4A8A30;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#3A7A28;"></div><div style="width:6px;height:6px;background:#3A7A28;"></div><div style="width:6px;height:6px;background:transparent;"></div><div style="width:6px;height:6px;background:transparent;"></div><div style="width:6px;height:6px;background:#3A7A28;"></div><div style="width:6px;height:6px;background:#3A7A28;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#3A7A28;"></div><div style="width:6px;height:6px;background:#3A7A28;"></div><div style="width:6px;height:6px;background:transparent;"></div><div style="width:6px;height:6px;background:transparent;"></div><div style="width:6px;height:6px;background:#3A7A28;"></div><div style="width:6px;height:6px;background:#3A7A28;"></div></div>
+      </div>
+    </div>
+    <!-- Diamond block -->
+    <div class="char">
+      <div style="width:44px;height:44px;background:#6EE7F7;border:3px solid #1A1A1A;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;padding:4px;box-sizing:border-box;">
+        <div style="background:#4AC8D8;"></div><div style="background:#6EE7F7;"></div><div style="background:#6EE7F7;"></div><div style="background:#4AC8D8;"></div>
+        <div style="background:#6EE7F7;"></div><div style="background:#8AEFF8;"></div><div style="background:#8AEFF8;"></div><div style="background:#6EE7F7;"></div>
+        <div style="background:#6EE7F7;"></div><div style="background:#8AEFF8;"></div><div style="background:#8AEFF8;"></div><div style="background:#6EE7F7;"></div>
+        <div style="background:#4AC8D8;"></div><div style="background:#6EE7F7;"></div><div style="background:#6EE7F7;"></div><div style="background:#4AC8D8;"></div>
+      </div>
+    </div>
+    <!-- Alex -->
+    <div class="char">
+      <div style="width:36px;display:flex;flex-direction:column;">
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#E8A858;"></div><div style="width:6px;height:6px;background:#E8A858;"></div><div style="width:6px;height:6px;background:#E8A858;"></div><div style="width:6px;height:6px;background:#E8A858;"></div><div style="width:6px;height:6px;background:#E8A858;"></div><div style="width:6px;height:6px;background:#E8A858;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#E8A858;"></div><div style="width:6px;height:6px;background:#1A1A1A;"></div><div style="width:6px;height:6px;background:#E8A858;"></div><div style="width:6px;height:6px;background:#E8A858;"></div><div style="width:6px;height:6px;background:#1A1A1A;"></div><div style="width:6px;height:6px;background:#E8A858;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#E8A858;"></div><div style="width:6px;height:6px;background:#E8A858;"></div><div style="width:6px;height:6px;background:#8A4A28;"></div><div style="width:6px;height:6px;background:#8A4A28;"></div><div style="width:6px;height:6px;background:#E8A858;"></div><div style="width:6px;height:6px;background:#E8A858;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#8A3A18;"></div><div style="width:6px;height:6px;background:#8A3A18;"></div><div style="width:6px;height:6px;background:#8A3A18;"></div><div style="width:6px;height:6px;background:#8A3A18;"></div><div style="width:6px;height:6px;background:#8A3A18;"></div><div style="width:6px;height:6px;background:#8A3A18;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#9A4A20;"></div><div style="width:6px;height:6px;background:#9A4A20;"></div><div style="width:6px;height:6px;background:#9A4A20;"></div><div style="width:6px;height:6px;background:#9A4A20;"></div><div style="width:6px;height:6px;background:#9A4A20;"></div><div style="width:6px;height:6px;background:#9A4A20;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#5A2A10;"></div><div style="width:6px;height:6px;background:#5A2A10;"></div><div style="width:6px;height:6px;background:transparent;"></div><div style="width:6px;height:6px;background:transparent;"></div><div style="width:6px;height:6px;background:#5A2A10;"></div><div style="width:6px;height:6px;background:#5A2A10;"></div></div>
+        <div style="display:flex;height:6px;"><div style="width:6px;height:6px;background:#3A1A08;"></div><div style="width:6px;height:6px;background:#3A1A08;"></div><div style="width:6px;height:6px;background:transparent;"></div><div style="width:6px;height:6px;background:transparent;"></div><div style="width:6px;height:6px;background:#3A1A08;"></div><div style="width:6px;height:6px;background:#3A1A08;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Terrain -->
+  <div class="terrain">
+    <div class="tree" style="left:5%;"><div class="tree-leaves"></div><div class="tree-trunk"></div></div>
+    <div class="tree" style="right:6%;"><div class="tree-leaves" style="width:36px;height:36px;"></div><div class="tree-trunk"></div></div>
+    <div class="tree" style="left:22%;bottom:22px;"><div class="tree-leaves" style="width:22px;height:22px;"></div><div class="tree-trunk" style="height:12px;"></div></div>
+    <div class="grass-layer"></div>
+    <div class="dirt-layer"></div>
+  </div>
+</div><!-- /hero -->
+
+<!-- Card body -->
+<div class="card-body">
+  <div class="pixel-border-top"></div>
+  <div class="card-inner">
+
+    <div class="name-banner">
+      <div class="name-banner-text">JOIN THE FUN!</div>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-block">
+        <span class="block-icon">🎂</span>
+        <span class="block-label">🎉 Celebrating</span>
+        <div class="block-value">Luke Joaquin<br><span style="font-size:clamp(14px,4vw,18px);color:#666;">Turns Another Year Older!</span></div>
+      </div>
+      <div class="info-block">
+        <span class="block-icon">📅</span>
+        <span class="block-label">📅 Date</span>
+        <div class="block-value">Saturday<br>June 13, 2026</div>
+      </div>
+      <div class="info-block full-width">
+        <span class="block-icon">⏰</span>
+        <span class="block-label">🕐 Schedule</span>
+        <div class="block-value">Program starts at <strong>11:00 AM</strong><br>continued by Swimming Party at <strong>1:00 PM</strong> 🏊<br><span style="font-size:18px;color:#555;">Bring your swimsuits and prepare for a splashing good time! 💦🌊</span></div>
+      </div>
+      <div class="info-block">
+        <span class="block-icon">📍</span>
+        <span class="block-label">🗺 Venue</span>
+        <div class="block-value">Villa Celestine<br>Angelouise Resort</div>
+      </div>
+    </div>
+
+    <!-- Dress code -->
+    <div class="dress-block">
+      <div class="dress-title">👕 DRESS CODE</div>
+      <div class="dress-text">
+        Come dressed in your favorite<br>
+        Minecraft outfit or colors! 🟩🟫⬛<br>
+        Let's build fun memories together! 🧱
+      </div>
+    </div>
+
+    <!-- Program -->
+    <div class="program-block">
+      <div class="program-title">🎮 PARTY PROGRAM</div>
+      <div class="program-grid">
+        <div class="program-item">
+          <span class="program-item-icon">🙏</span>
+          <div class="program-item-name">BIRTHDAY<br>WISHES</div>
+        </div>
+        <div class="program-item">
+          <span class="program-item-icon">🧧</span>
+          <div class="program-item-name">ANG PAO<br>GIVING</div>
+        </div>
+        <div class="program-item">
+          <span class="program-item-icon">🎁</span>
+          <div class="program-item-name">GIFT<br>OPENING</div>
+        </div>
+      </div>
+      <div class="program-note">
+        There will be a fun-filled program during the party!<br>
+        <span>✨ Guests will be part of the celebration! ✨</span>
+      </div>
+    </div>
+
+    <!-- RSVP -->
+    <div class="rsvp-section">
+      <div class="creeper-face">
+        <div style="display:grid;grid-template-columns:repeat(8,6px);grid-template-rows:repeat(8,6px);width:48px;height:48px;">
+          <div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div>
+          <div style="background:#5D9E3F;"></div><div style="background:#000;"></div><div style="background:#000;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#000;"></div><div style="background:#000;"></div><div style="background:#5D9E3F;"></div>
+          <div style="background:#5D9E3F;"></div><div style="background:#000;"></div><div style="background:#000;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#000;"></div><div style="background:#000;"></div><div style="background:#5D9E3F;"></div>
+          <div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#000;"></div><div style="background:#000;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div>
+          <div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#000;"></div><div style="background:#000;"></div><div style="background:#000;"></div><div style="background:#000;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div>
+          <div style="background:#5D9E3F;"></div><div style="background:#000;"></div><div style="background:#000;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#000;"></div><div style="background:#000;"></div><div style="background:#5D9E3F;"></div>
+          <div style="background:#5D9E3F;"></div><div style="background:#000;"></div><div style="background:#000;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#000;"></div><div style="background:#000;"></div><div style="background:#5D9E3F;"></div>
+          <div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div><div style="background:#5D9E3F;"></div>
+        </div>
+      </div>
+      <div class="rsvp-text-block">
+        <div class="rsvp-label">⚡ RSVP</div>
+        <div class="rsvp-msg">Kindly let us know<br>if you can make it!<br><span>Don't creep away — join us! 😄</span></div>
+      </div>
+    </div>
+
+    <div class="pixel-blocks">
+      <div class="mini-block mb-grass"></div><div class="mini-block mb-stone"></div>
+      <div class="mini-block mb-gold"></div><div class="mini-block mb-diamond"></div>
+      <div class="mini-block mb-wood"></div><div class="mini-block mb-dirt"></div>
+      <div class="mini-block mb-stone"></div><div class="mini-block mb-grass"></div>
+      <div class="mini-block mb-gold"></div><div class="mini-block mb-diamond"></div>
+      <div class="mini-block mb-wood"></div><div class="mini-block mb-stone"></div>
+    </div>
+
+  </div>
+</div><!-- /card-body -->
+
+<div class="bottom-terrain"></div>
+<div class="footer">
+  <span class="footer-text">⛏ MINE · CRAFT · CELEBRATE · SPLASH ⛏</span>
+</div>
+
+<!-- ═══ PAGE 2 — PROGRAM SHEET ═══ -->
+<div class="page2-wrap">
+  <div class="page2">
+    <div class="page2-header">
+      <div class="page2-title">🎮 PARTY PROGRAM SHEET 🎮</div>
+      <div class="page2-subtitle">Luke Joaquin's Birthday<br>Villa Celestine Angelouise Resort · June 13, 2026</div>
+    </div>
+
+    <div class="pixel-divider"></div>
+
+    <div class="page2-body">
+
+      <!-- WISHES -->
+      <div class="section-header">
+        <span class="section-icon">🙏</span>
+        <span class="section-title">BIRTHDAY WISHES</span>
+        <span class="section-count">10 SLOTS</span>
+      </div>
+      <div class="list-header">
+        <span class="list-header-num">#</span>
+        <span class="list-header-name">NAME OF GUEST</span>
+      </div>
+      <ul class="guest-list" id="wishes-list"></ul>
+
+      <!-- ANG PAO -->
+      <div class="section-header">
+        <span class="section-icon">🧧</span>
+        <span class="section-title">ANG PAO GIVING</span>
+        <span class="section-count">10 SLOTS</span>
+      </div>
+      <div class="list-header">
+        <span class="list-header-num">#</span>
+        <span class="list-header-name">NAME OF GUEST</span>
+      </div>
+      <ul class="guest-list" id="angpao-list"></ul>
+
+      <!-- GIFTS -->
+      <div class="section-header">
+        <span class="section-icon">🎁</span>
+        <span class="section-title">GIFT GIVING</span>
+        <span class="section-count">10 SLOTS</span>
+      </div>
+      <div class="list-header">
+        <span class="list-header-num">#</span>
+        <span class="list-header-name">NAME OF GUEST</span>
+      </div>
+      <ul class="guest-list" id="gifts-list"></ul>
+
+    </div><!-- /page2-body -->
+
+    <div class="pixel-divider"></div>
+    <div class="footer">
+      <span class="footer-text">⛏ LUKE JOAQUIN'S BIRTHDAY · PROGRAM TRACKER ⛏</span>
+    </div>
+  </div>
+</div>
+
+<<script>
+// DATA GOES HERE — filled in by exportGuest() from the host editor
+var GUEST_DATA = {"wishes-body":[{"name":"John Paul Joy Añes","checked":false},{"name":"Lobert Evangelista","checked":false},{"name":"Dexter Pruto","checked":false},{"name":"Danilo Pascua","checked":false},{"name":"Evelyn Ferranco","checked":false},{"name":"Onie Cantos","checked":false},{"name":"Jayra Elise Hernandez","checked":false},{"name":"Justine Daenielle Jusi","checked":false},{"name":"Isaac Jacob Jusi","checked":false},{"name":"Elena & Raymond Jusi","checked":false}],"angpao-body":[{"name":"Wilfredo Lavado","checked":false},{"name":"Van Ewart Guevarra","checked":false},{"name":"Kgwd Violy Margin","checked":false},{"name":"Sally Motio","checked":false},{"name":"Mildred Lacostales","checked":false},{"name":"Mina Defensor","checked":false},{"name":"Maria Regina Grace Ybañez","checked":false},{"name":"Ann Dominique Arosco","checked":false},{"name":"Juliana Gabrielle Mejorada","checked":false},{"name":"Ma. Karylle Jusi","checked":false}],"gifts-body":[{"name":"Grayson Santiana","checked":false},{"name":"Ysabelle Gozum","checked":false},{"name":"Geriel Bureros","checked":false},{"name":"Juan Carlos Gonzaga","checked":false},{"name":"Chingching Borja","checked":false},{"name":"Jheanniel Bodaño","checked":false},{"name":"Shekainah Lyraine Ferranco","checked":false},{"name":"Darren Yohan Jusi","checked":false},{"name":"Selina Grace Jusi","checked":false},{"name":"Elior Sij Jusi","checked":false}]};
+
+var listMap = {
+  'wishes-body':  'wishes-list',
+  'angpao-body':  'angpao-list',
+  'gifts-body':   'gifts-list'
+};
+
+Object.keys(listMap).forEach(function(dataKey) {
+  var ul   = document.getElementById(listMap[dataKey]);
+  var rows = GUEST_DATA[dataKey] || [];
+  for (var i = 0; i < 10; i++) {
+    var row  = rows[i] || {};
+    var name = (row.name || '').trim();
+    var li   = document.createElement('li');
+    li.className = 'guest-item';
+
+    var numSpan  = document.createElement('span');
+    numSpan.className   = 'guest-num';
+    numSpan.textContent = String(i+1).padStart(2,'0');
+
+    var nameSpan = document.createElement('span');
+    nameSpan.className   = 'guest-name' + (name ? '' : ' empty');
+    nameSpan.textContent = name || '—';
+
+    li.appendChild(numSpan);
+    li.appendChild(nameSpan);
+    ul.appendChild(li);
+  }
+});
+</script>
+
+</body>
+</html>
